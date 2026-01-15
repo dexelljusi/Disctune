@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+
+{% block content %}
+<style>
+    .song-header {
+        background: linear-gradient(135deg, rgba(139, 92, 246, 0.2), rgba(236, 72, 153, 0.2));
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        backdrop-filter: blur(10px);
+    }
+
+    .song-header h1 {
+        color: white;
+        font-weight: 700;
+        margin: 0;
+        background: linear-gradient(135deg, #8b5cf6, #ec4899);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+    }
+
+    .content-section {
+        background: rgba(30, 41, 59, 0.6);
+        backdrop-filter: blur(10px);
+        border-radius: 16px;
+        padding: 2rem;
+        margin-bottom: 2rem;
+        border: 1px solid rgba(139, 92, 246, 0.2);
+    }
+
+    .content-section h2 {
+        color: white;
+        font-weight: 600;
+        margin-bottom: 1.5rem;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+    }
+
+    .content-section h2 i {
+        color: #8b5cf6;
+    }
+
+    .form-label {
+        color: rgba(255, 255, 255, 0.9);
+        font-weight: 500;
+        margin-bottom: 0.5rem;
+    }
+
+    .form-control, .form-select {
+        background: rgba(15, 23, 42, 0.6);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        color: white;
+        border-radius: 10px;
+        padding: 0.75rem 1rem;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:focus, .form-select:focus {
+        background: rgba(15, 23, 42, 0.8);
+        border-color: #8b5cf6;
+        color: white;
+        box-shadow: 0 0 0 0.25rem rgba(139, 92, 246, 0.25);
+    }
+
+    .form-control::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+    }
+
+    .form-select option {
+        background: #1e293b;
+        color: white;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+        border: none;
+        border-radius: 10px;
+        padding: 0.75rem 2rem;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(139, 92, 246, 0.3);
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    }
+
+    .btn-secondary {
+        background: rgba(100, 116, 139, 0.3);
+        border: 1px solid rgba(139, 92, 246, 0.3);
+        border-radius: 10px;
+        padding: 0.6rem 1.5rem;
+        color: white;
+        font-weight: 500;
+        transition: all 0.3s ease;
+    }
+
+    .btn-secondary:hover {
+        background: rgba(139, 92, 246, 0.2);
+        border-color: #8b5cf6;
+        color: white;
+        transform: translateY(-2px);
+    }
+</style>
+
+<div class="song-header d-flex justify-content-between align-items-center">
+    <h1><i class="fas fa-edit me-2"></i>Edit Song</h1>
+    <a href="{{ url_for('main.add_song') }}" class="btn btn-secondary">
+        <i class="fas fa-arrow-left me-2"></i>Back to Songs
+    </a>
+</div>
+
+<div class="content-section">
+    <h2><i class="fas fa-music"></i>Update Song Details</h2>
+    <form method="POST" action="{{ url_for('main.edit_song', id=song.id) }}">
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="song_name" class="form-label">
+                    <i class="fas fa-music me-2"></i>Song Name
+                </label>
+                <input type="text" class="form-control" id="song_name" name="song_name" value="{{ song.song_name }}" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="artist_name" class="form-label">
+                    <i class="fas fa-user-music me-2"></i>Artist Name
+                </label>
+                <input type="text" class="form-control" id="artist_name" name="artist_name" value="{{ song.artist_name }}" required>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 mb-3">
+                <label for="year_published" class="form-label">
+                    <i class="fas fa-calendar-alt me-2"></i>Year Published
+                </label>
+                <input type="number" class="form-control" id="year_published" name="year_published" value="{{ song.year_published }}" min="1900" max="2100" required>
+            </div>
+            <div class="col-md-6 mb-3">
+                <label for="genre" class="form-label">
+                    <i class="fas fa-guitar me-2"></i>Genre
+                </label>
+                <select class="form-select" id="genre" name="genre" required>
+                    <option value="">Select Genre</option>
+                    <option value="Pop" {% if song.genre == 'Pop' %}selected{% endif %}>Pop</option>
+                    <option value="Rock" {% if song.genre == 'Rock' %}selected{% endif %}>Rock</option>
+                    <option value="Funk Rock" {% if song.genre == 'Funk Rock' %}selected{% endif %}>Funk Rock</option>
+                    <option value="Hip Hop" {% if song.genre == 'Hip Hop' %}selected{% endif %}>Hip Hop</option>
+                    <option value="R&B" {% if song.genre == 'R&B' %}selected{% endif %}>R&B</option>
+                    <option value="Jazz" {% if song.genre == 'Jazz' %}selected{% endif %}>Jazz</option>
+                    <option value="Electronic" {% if song.genre == 'Electronic' %}selected{% endif %}>Electronic</option>
+                    <option value="Country" {% if song.genre == 'Country' %}selected{% endif %}>Country</option>
+                    <option value="Classical" {% if song.genre == 'Classical' %}selected{% endif %}>Classical</option>
+                    <option value="Blues" {% if song.genre == 'Blues' %}selected{% endif %}>Blues</option>
+                    <option value="Reggae" {% if song.genre == 'Reggae' %}selected{% endif %}>Reggae</option>
+                    <option value="Metal" {% if song.genre == 'Metal' %}selected{% endif %}>Metal</option>
+                    <option value="Indie" {% if song.genre == 'Indie' %}selected{% endif %}>Indie</option>
+                    <option value="Alternative" {% if song.genre == 'Alternative' %}selected{% endif %}>Alternative</option>
+                    <option value="Soul" {% if song.genre == 'Soul' %}selected{% endif %}>Soul</option>
+                </select>
+            </div>
+        </div>
+        <button type="submit" class="btn btn-primary">
+            <i class="fas fa-save me-2"></i>Update Song
+        </button>
+        <a href="{{ url_for('main.add_song') }}" class="btn btn-secondary">
+            <i class="fas fa-times me-2"></i>Cancel
+        </a>
+    </form>
+</div>
+{% endblock %}
